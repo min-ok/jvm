@@ -8,53 +8,55 @@
 namespace {
 
 const std::unordered_map<Opcode, OpInfo> op_table = {
-    {STP,  {Format::Abc, false, false, false, DCheck::None,     ControlFlow::Stop,        {RegType::Any, RegType::Any, RegType::Any}}},
+    {STP,      {Format::Abc, false, false, false, DCheck::None,     ControlFlow::Stop,        {RegType::Any,   RegType::Any,   RegType::Any}}},
 
-    {MV,   {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
-    {LI,   {Format::Ad,  true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
-    {LF,   {Format::Ad,  true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
-    {LK,   {Format::Ad,  true,  false, false, DCheck::Constant, ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
+    {MV,       {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,      {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {LI,       {Format::Ad,  true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {LF,       {Format::Ad,  true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {LK,       {Format::Ad,  true,  false, false, DCheck::Constant, ControlFlow::Normal,      {RegType::Any,   RegType::Any,   RegType::Any}}},
 
-    {JMP,  {Format::Ad,  false, false, false, DCheck::Jump,     ControlFlow::Jump,        {RegType::Any, RegType::Any, RegType::Any}}},
-    {JZ,   {Format::Ad,  true,  false, false, DCheck::Jump,     ControlFlow::Conditional, {RegType::Int, RegType::Any, RegType::Any}}},
-    {JNZ,  {Format::Ad,  true,  false, false, DCheck::Jump,     ControlFlow::Conditional, {RegType::Int, RegType::Any, RegType::Any}}},
+    {JMP,      {Format::Ad,  false, false, false, DCheck::Jump,     ControlFlow::Jump,        {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {JZ,       {Format::Ad,  true,  false, false, DCheck::Jump,     ControlFlow::Conditional, {RegType::Int,   RegType::Any,   RegType::Any}}},
+    {JNZ,      {Format::Ad,  true,  false, false, DCheck::Jump,     ControlFlow::Conditional, {RegType::Int,   RegType::Any,   RegType::Any}}},
 
-    {ADD,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {SUB,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {MUL,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {DIV,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {MOD,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {NEG,  {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Any}}},
+    {ADD,      {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {SUB,      {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {MUL,     {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {DIV,     {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {MOD,     {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {NEG,     {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Any}}},
 
-    {FADD, {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
-    {FSUB, {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
-    {FMUL, {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
-    {FDIV, {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
-    {FNEG, {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Any}}},
+    {FADD,    {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
+    {FSUB,    {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
+    {FMUL,    {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
+    {FDIV,    {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
+    {FNEG,    {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Any}}},
 
-    {I2F,  {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Any}}},
-    {F2I,  {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Any}}},
+    {I2F,     {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Any}}},
+    {F2I,     {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Any}}},
 
-    {EQ,   {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {LT,   {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
-    {LE,   {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Int, RegType::Int}}},
+    {EQ,      {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {LT,      {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Int}}},
+    {LE,      {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Int}}},
 
-    {FEQ,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
-    {FLT,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
-    {FLE,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Float, RegType::Float}}},
+    {FEQ,     {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
+    {FLT,     {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
+    {FLE,     {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Float, RegType::Float}}},
 
-    {IN,   {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
-    {FIN,  {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
-    {PR,   {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,      {RegType::Any, RegType::Any, RegType::Any}}},
+    {IN,      {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {FIN,     {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {PR,      {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,       {RegType::Int,   RegType::Any,   RegType::Any}}},
+    {FPR,     {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,       {RegType::Float, RegType::Any,   RegType::Any}}},
 
-    {CALL, {Format::Ad,  true,  false, false, DCheck::Jump,     ControlFlow::Call,        {RegType::Any, RegType::Any, RegType::Any}}},
-    {RET,  {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Return,      {RegType::Any, RegType::Any, RegType::Any}}},
+    {CALL,    {Format::Ad,  true,  false, false, DCheck::Jump,     ControlFlow::Call,         {RegType::Any,   RegType::Any,   RegType::Any}}},
+    {RET,     {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Return,       {RegType::Any,   RegType::Any,   RegType::Any}}},
 
-    // добавлю когда узнаю формат комманд
-    // {ALLOC,   {Format::Abc, true,  true,  false, DCheck::None, ControlFlow::Normal}},
-    // {FREE,    {Format::Abc, true,  false, false, DCheck::None, ControlFlow::Normal}},
-    // {LOAD64,  {Format::Ad,  true,  false, false, DCheck::None, ControlFlow::Normal}},
-    // {STORE64, {Format::Ad,  true,  false, false, DCheck::None, ControlFlow::Normal}},
+    {ALLOC,   {Format::Abc, true,  true,  false, DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Any}}},
+    {FREE,    {Format::Abc, true,  false, false, DCheck::None,     ControlFlow::Normal,       {RegType::Int,   RegType::Any,   RegType::Any}}},
+    {LOAD8,   {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Any}}},
+    {STORE8,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Int,   RegType::Int,   RegType::Any}}},
+    {LOAD64,  {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Any,   RegType::Int,   RegType::Any}}},
+    {STORE64, {Format::Abc, true,  true,  true,  DCheck::None,     ControlFlow::Normal,       {RegType::Int,   RegType::Any,   RegType::Any}}},
 };
 
 const OpInfo* instruction_info(Opcode op) {
@@ -142,6 +144,7 @@ std::vector<Edge> successors(size_t pc, const Instruction& ins, const OpInfo& in
 void write_result(const Program& program, const Instruction& ins, std::vector<RegType>& state) {
     switch(ins.opcode()) {
     case LI: case IN:
+    case ALLOC: case LOAD8:
     case ADD: case SUB: case MUL: case DIV: case MOD: case NEG:
     case EQ:  case LT:  case LE:
     case FEQ: case FLT: case FLE:
@@ -161,6 +164,9 @@ void write_result(const Program& program, const Instruction& ins, std::vector<Re
             auto type = program.constants[ins.d()].type;
             state[ins.a()] = type == Constant::Type::Int ? RegType::Int : RegType::Float;
         }
+        break;
+    case LOAD64:
+        state[ins.a()] = RegType::Any;
         break;
     default:
         break;
