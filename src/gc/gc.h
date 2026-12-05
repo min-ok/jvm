@@ -6,7 +6,7 @@
 #include "../core/value.h"
 #include "../verifier/verifier.h"
 #include "../heap/heap.h"
-#include "frame.hpp"
+#include "frame.h"
 
 
 
