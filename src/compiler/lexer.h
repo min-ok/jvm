@@ -5,20 +5,16 @@
 #include <vector>
 
 enum class TokenType {
-    // служебные: Illegal — непонятный символ, Eof — конец текста, Comment — //
-    // комментарий
     Illegal,
     Eof,
     Comment,
 
-    // со значением в text: имя, 42, 2.5, 'a', "hello"
     Ident,
     Int,
     Float,
     Char,
     String,
 
-    // + - * / % ++ --
     Add,
     Sub,
     Mul,
@@ -27,12 +23,10 @@ enum class TokenType {
     Inc,
     Dec,
 
-    // && || !
     LAnd,
     LOr,
     Not,
 
-    // == != < > <= >=
     Eql,
     Neq,
     Lss,
@@ -40,11 +34,9 @@ enum class TokenType {
     Leq,
     Geq,
 
-    // =  :=
     Assign,
     Define,
 
-    // ( ) [ ] { }
     LParen,
     RParen,
     LBrack,
@@ -52,13 +44,11 @@ enum class TokenType {
     LBrace,
     RBrace,
 
-    // , . ; :
     Comma,
     Period,
     Semicolon,
     Colon,
 
-    // break const continue else for func if return var true false nil
     Break,
     Const,
     Continue,
@@ -100,31 +90,36 @@ class Lexer {
     size_t pos = 0;
     int line = 1;
 
-    // текущий символ, '\0' - текст кончился
+    bool insertSemi = false;
+
     char peek() const {
         return pos < src.size() ? src[pos] : '\0';
     }
-    // взять текущий символ и сдвинуться
-    char advance() {
-        return src[pos++];
+    char peekNext() const {
+        return pos + 1 < src.size() ? src[pos + 1] : '\0';
     }
+    char advance() {
+        if (pos >= src.size())
+            return '\0';
+        char c = src[pos++];
+        if (c == '\n')
+            ++line;
+        return c;
+    }
+
+    void skipIgnorable();
+    Token make(TokenType type, std::string text, int tokLine, bool semi);
+    Token scanIdentifier(int tokLine);
+    Token scanNumber(int tokLine);
+    Token scanQuoted(int tokLine);
+    Token scanOperator(int tokLine);
 
 public:
     explicit Lexer(std::string source)
         : src(std::move(source)) {
     }
 
-    // следующий токен; в конце текста - Eof
-    Token next() {
-        return {TokenType::Eof, "", line};
-    }
+    Token next();
 
-    // все токены по порядку, последний - Eof
-    std::vector<Token> tokenize() {
-        std::vector<Token> res;
-        do {
-            res.push_back(next());
-        } while (res.back().type != TokenType::Eof);
-        return res;
-    }
+    std::vector<Token> tokenize();
 };
