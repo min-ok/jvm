@@ -158,9 +158,7 @@ public:
 
 class Parser {
 public:
-    explicit Parser(std::vector<Token> tokens)
-        : tokens(std::move(tokens)) {
-    }
+    explicit Parser(std::vector<Token> tokens);
 
     // весь файл; при первой ошибке бросает ParseError
     ast::Module parse();
@@ -170,15 +168,11 @@ private:
     size_t pos = 0;
 
     // работа с токенами
-    const Token& peek() const {
-        return tokens[pos];
-    }  // текущий токен
+    const Token& peek() const;
     bool check(TokenType t) const {
         return peek().type == t;
     }  // текущий такого типа?
-    const Token& advance() {
-        return tokens[pos++];
-    }  // взять и сдвинуться
+    const Token& advance();
     bool match(TokenType t);  // если такой - съесть и true
     const Token&
     expect(TokenType t,
@@ -189,16 +183,7 @@ private:
     ast::Param parseParam();
     ast::TypePtr parseType();
 
-    // инструкции
-    std::unique_ptr<ast::Block> parseBlock();
-    ast::StmtPtr parseStatement();
-    ast::StmtPtr parseSimple();
-    ast::StmtPtr parseVarDecl();
-    ast::StmtPtr parseIf();
-    ast::StmtPtr parseFor();
-    ast::StmtPtr parseReturn();
-
-    // выражения, от слабого приоритета к сильному
+    // выражения
     ast::ExprPtr parseExpr();
     ast::ExprPtr parseOr();
     ast::ExprPtr parseAnd();
@@ -208,4 +193,14 @@ private:
     ast::ExprPtr parseUnary();
     ast::ExprPtr parsePostfix();
     ast::ExprPtr parsePrimary();
+
+    // инструкции
+    std::unique_ptr<ast::Block> parseBlock();
+    ast::StmtPtr parseStatement();
+    ast::StmtPtr parseSimple();
+    ast::StmtPtr parseVarDecl();
+    ast::StmtPtr parseIf();
+    ast::StmtPtr parseFor();
+    ast::StmtPtr parseReturn();
+
 };
