@@ -1,12 +1,5 @@
 # VM
 
-## Документация компонентов
-
-- [Парсер исходного языка](docs/compiler.md)
-- [Загрузчик](docs/loader.md)
-- [Верификатор](docs/verifier.md)
-- [Куча](docs/heap.md)
-
 ## Build
 
 ```
