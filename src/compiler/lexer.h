@@ -22,10 +22,28 @@ enum class TokenType {
     Rem,
     Inc,
     Dec,
+    BitAnd,
+    BitOr,
+    Xor,
+    AndNot,
+    Shl,
+    Shr,
 
     LAnd,
     LOr,
     Not,
+
+    AddAssign,
+    SubAssign,
+    MulAssign,
+    QuoAssign,
+    RemAssign,
+    AndAssign,
+    AndNotAssign,
+    OrAssign,
+    XorAssign,
+    ShlAssign,
+    ShrAssign,
 
     Eql,
     Neq,
@@ -63,6 +81,8 @@ enum class TokenType {
     Nil,
 
     Package,
+    Import,
+    Struct,
 };
 
 inline const std::unordered_map<std::string, TokenType> KEYWORDS = {
@@ -79,6 +99,8 @@ inline const std::unordered_map<std::string, TokenType> KEYWORDS = {
     {"false", TokenType::False},
     {"nil", TokenType::Nil},
     {"package", TokenType::Package},
+    {"import", TokenType::Import},
+    {"struct", TokenType::Struct},
 };
 
 struct Token {
