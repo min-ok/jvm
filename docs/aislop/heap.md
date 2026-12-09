@@ -40,6 +40,14 @@ void     heap.write(addr, value, size);
 `flag == true` (иначе `"use after free"`) и что `addr + size <= block end`.
 Нарушение — `HeapError`. Границы блока проверяются на каждой операции.
 
+## Пример
+```cpp
+Heap heap(64);
+uint64_t a = heap.alloc(8);   // a == 1ULL << 32
+heap.write(a, 42, 8);         // read(a, 8) == 42
+heap.free(a);                 // блок сразу убирается из карты
+```
+
 ## Уплотнение и GC
 
 `compress()` идёт по блокам по возрастанию адреса: помеченные (`flag == true`)
